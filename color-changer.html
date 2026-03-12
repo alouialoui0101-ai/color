@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Changeur de couleurs</title>
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #f0f2f5;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Container ── */
+    .container {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    /* ── Titre ── */
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      letter-spacing: -0.5px;
+    }
+
+    /* ── Boîte de couleur ── */
+    #color-box {
+      width: 280px;
+      height: 280px;
+      background-color: #3498db;
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      transition: background-color 0.5s ease, transform 0.2s ease, box-shadow 0.5s ease;
+    }
+
+    #color-box:hover { transform: scale(1.03); }
+
+    /* ── Label hex ── */
+    #color-label {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #555;
+      letter-spacing: 2px;
+      font-family: monospace;
+    }
+
+    /* ── Bouton ── */
+    #change-color-btn {
+      padding: 14px 36px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: #1a1a2e;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      letter-spacing: 0.5px;
+    }
+
+    #change-color-btn:hover {
+      opacity: 0.88;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    #change-color-btn:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Color Changer</h1>
+    <div id="color-box"></div>
+    <p id="color-label">#3498DB</p>
+    <button id="change-color-btn">🎨 Change Color</button>
+  </div>
+
+  <script>
+    // Attendre que le DOM soit complètement chargé
+    document.addEventListener('DOMContentLoaded', function () {
+
+      // Sélectionner les éléments
+      const colorBox = document.getElementById('color-box');
+      const btn      = document.getElementById('change-color-btn');
+      const label    = document.getElementById('color-label');
+
+      // Fonction qui génère une couleur hexadécimale aléatoire
+      function getRandomColor() {
+        const letters = '0123456789ABCDEF';
+        let color = '#';
+        for (let i = 0; i < 6; i++) {
+          color += letters[Math.floor(Math.random() * 16)];
+        }
+        return color;
+      }
+
+      // Écouteur d'événement sur le bouton
+      btn.addEventListener('click', function () {
+        const newColor = getRandomColor();
+
+        // Changer la couleur de la boîte
+        colorBox.style.backgroundColor = newColor;
+
+        // Afficher le code hex
+        label.textContent = newColor;
+
+        // Changer aussi la couleur du bouton pour suivre le thème
+        btn.style.background = newColor;
+        btn.style.boxShadow  = `0 4px 20px ${newColor}88`;
+      });
+
+    });
+  </script>
+</body>
+</html>
